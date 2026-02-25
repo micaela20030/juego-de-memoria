@@ -1,24 +1,54 @@
 const juego = document.querySelector("#juego");
-const botonNuevo = document.querySelector("button");
+const botonNuevo = document.querySelector("#empezar-de-nuevo");
+const nivelFacil = document.querySelector("#nivel-facil");
+const nivelMedio = document.querySelector("#nivel-medio");
+const nivelDificil = document.querySelector("#nivel-dificil");
+const puntajetxt = document.querySelector("#puntaje")
 
 let primeratarjetaseleccionada = null;
 let puntaje = 0;
 
-function iniciarJuego() {
-    console.log("Iniciandoel juego");
-
+nivelFacil.addEventListener("click", function () {
     const valores = [
-        1, 1, 2, 2,
-        3, 3, 4, 4,
-        5, 5, 6, 6,
-        7, 7, 8, 8
-    ];
+        '😝', '😝',
+        '😁', '😁',
+    ]
+
+    cambiarNivel(valores, 2)
+});
+
+nivelMedio.addEventListener("click", function () {
+    const valores = [
+        '😝', '😝', '😍', '😍',
+        '😁', '😁', '😎', '😎',
+        '🥳', '🥳', '😃', '😃',
+        '🤩', '🤩', '😉', '😉'
+    ]
+    cambiarNivel(valores, 4)
+});
+
+nivelDificil.addEventListener("click", function () {
+    const valores = [
+        '😝', '😝', '😍', '😍', '🦮', '🦮',
+        '😁', '😁', '😎', '😎', '🐶', '🐶',
+        '🥳', '🥳', '😃', '😃', '🐈‍⬛', '🐈‍⬛',
+        '🤩', '🤩', '😉', '😉', '🐩', '🐩',
+        '🎀', '🎀', '🎗️', '🎗️', '🦴', '🦴',
+        '🎮', '🎮', '🎲', '🎲', '🎯', '🎯',
+    ]
+    cambiarNivel(valores, 4)
+});
+
+function iniciarJuego(valores) {
+    console.log("Iniciandoel juego");
 
     valores.sort(function () {
         return Math.random() - 0.5;
     });
 
     valores.forEach(function (valor) {
+        puntajetxt.textContent = puntaje + "/" + valores.length / 2;
+
         const tarjeta = document.createElement('div');
         tarjeta.classList.add('tarjeta');
         tarjeta.dataset.valor = valor;
@@ -40,7 +70,7 @@ function iniciarJuego() {
                     //puntaje = puntaje + 1
                     puntaje++;
 
-                    document.querySelector("#puntaje").textContent = puntaje;
+                    puntajetxt.textContent = puntaje + "/" + valores.length / 2;
                 } else {
                     const tarjetaTemporal = primeratarjetaseleccionada;
                     setTimeout(function () {
@@ -59,9 +89,25 @@ function iniciarJuego() {
         juego.appendChild(tarjeta);
     });
 }
-iniciarJuego();
+
+const valores = [
+    '😝', '😝', '😍', '😍',
+    '😁', '😁', '😎', '😎',
+    '🥳', '🥳', '😃', '😃',
+    '🤩', '🤩', '😉', '😉'
+]
+
+iniciarJuego(valores);
 
 botonNuevo.addEventListener("click", function () {
-    juego.innerHTML = "";
-    iniciarJuego();
+    cambiarNivel(valores, 4)
 });
+
+function cambiarNivel(valores, columnas) {
+    juego.innerHTML = "";
+    juego.style.gridTemplateColumns = `repeat(${columnas}, 70px)`;
+    puntaje = 0;
+    primeratarjetaseleccionada = null;
+
+    iniciarJuego(valores);
+}
